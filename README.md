@@ -74,7 +74,7 @@ Then build and upload. The script creates the module if it doesn't exist yet.
 
 The module is `public_unlisted` by default, so any org can use it by ID, but it doesn't show in search. Pass `--visibility private` to keep it to your org. Each upload reapplies the visibility.
 
-Run `./upload.sh` with no arguments to see every option, including `--dry-run`. A version number can only be uploaded once. To upload the set again, use `--major 1` to get `1.x.0`.
+Run `./upload.sh` with no arguments to see every option, including `--dry-run`. Each version can be uploaded once per platform, so you can add a platform to an existing version. To upload the set again for the same platform, use `--major 1` to get `1.x.0`.
 
 ## Machine config
 

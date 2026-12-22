@@ -11,7 +11,7 @@ Usage: $0 --namespace NS --env staging|prod [options]
   --profile NAME     viam CLI profile (default: same as --env; "none" uses your default login)
   --versions LIST    comma-separated minors to upload, e.g. 1,3 (default: 1,2,3,4,5,6,7)
   --major N          major version, to re-upload the set as N.x.0 (default: 0)
-  --platform P       linux/arm64 or linux/amd64 (default: linux/arm64)
+  --platform P       linux/arm64, linux/amd64 or darwin/arm64 (default: linux/arm64)
   --pad-mb N         padding size for the large version (default: 300)
   --visibility V     public_unlisted or private (default: public_unlisted)
   --dry-run          build the tarballs and print the viam commands without running them
@@ -48,6 +48,7 @@ esac
 case "$platform" in
   linux/arm64) other_platform="linux/amd64" ;;
   linux/amd64) other_platform="linux/arm64" ;;
+  darwin/arm64) other_platform="linux/amd64" ;;
   *) usage ;;
 esac
 
